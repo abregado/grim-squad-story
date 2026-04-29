@@ -1,0 +1,314 @@
+{
+  "id": "iron-vigil",
+  "name": "Iron Vigil",
+  "blurb": "A fortified outpost on the edge of the Ashfields. Two squads must hold the line against an enemy whose numbers are unknown — and whose motives may be worse.",
+  "characters": [
+    {
+      "id": "kael-voss",
+      "firstName": "Kael",
+      "lastName": "Voss",
+      "name": "Kael Voss",
+      "role": "Sergeant, Iron Bulwark",
+      "shortRole": "Sergeant",
+      "team": "iron-bulwark",
+      "imageLink": "",
+      "sidekickOnly": false
+    },
+    {
+      "id": "mira-thane",
+      "firstName": "Mira",
+      "lastName": "Thane",
+      "name": "Mira Thane",
+      "role": "Scout Commander, Ashfield Rangers",
+      "shortRole": "Scout Commander",
+      "team": "ashfield-rangers",
+      "imageLink": "",
+      "sidekickOnly": false
+    },
+    {
+      "id": "torven-grael",
+      "firstName": "Torven",
+      "lastName": "Grael",
+      "name": "Torven Grael",
+      "role": "Demolitions Specialist, Iron Bulwark",
+      "shortRole": "Demo Specialist",
+      "team": "iron-bulwark",
+      "imageLink": "",
+      "sidekickOnly": true
+    },
+    {
+      "id": "syla-fen",
+      "firstName": "Syla",
+      "lastName": "Fen",
+      "name": "Syla Fen",
+      "role": "Tracker, Ashfield Rangers",
+      "shortRole": "Tracker",
+      "team": "ashfield-rangers",
+      "imageLink": "",
+      "sidekickOnly": true
+    }
+  ],
+  "nodes": [
+    {
+      "type": "story",
+      "text": "The Ashfields stretch out beneath a sky the colour of a bruise. Smoke curls from three watch-fires along the perimeter — two yours, one something else's. {{firstName}} {{lastName}}, {{shortRole}}, you've seen worse. But not by much.\n\nThe outpost at Iron Vigil was meant to be a stopgap. Six weeks ago it became the front.",
+      "choices": [],
+      "styleClass": "intro"
+    },
+    {
+      "type": "story",
+      "text": "Command has pushed through a fragmented briefing packet. Comms are degraded — you'll have to work with what you have. Your squad has twenty minutes before the next patrol window.\n\nWhat do you do with the time?",
+      "choices": [
+        {
+          "choiceText": "Review the briefing and get your squad ready.",
+          "outcomeText": "You gather your people. The briefing packet is thin but you've worked with less. Time to find out exactly what you're holding — and what you're up against.",
+          "tags": [],
+          "continueAfter": true
+        }
+      ]
+    },
+    {
+      "type": "briefing",
+      "name": "Operation Iron Vigil — Initial Briefing",
+      "styleClass": "standard",
+      "sections": [
+        {
+          "title": "Situation",
+          "type": "text",
+          "content": "Iron Vigil outpost occupies a defensible ridge overlooking the eastern Ashfields. Enemy force composition is **unknown**. Signals intercept suggests a coordinated assault within the next 12–36 hours.\n\nYour mission: hold the outpost until extraction is confirmed, or deny it to the enemy if extraction becomes impossible."
+        },
+        {
+          "title": "Friendly Forces",
+          "type": "text",
+          "content": "You have the following assets:\n\n- **Two fire teams** at approximately 60% strength\n- **One light mortar** with 14 rounds remaining\n- **Fortified main gate** — structurally sound\n- **Secondary access tunnel** — status unknown"
+        },
+        {
+          "title": "Known Enemy Assets",
+          "type": "table",
+          "content": {
+            "headers": ["Asset", "Last Sighted", "Threat Level"],
+            "rows": [
+              ["Infantry column (est. 40)", "18 hours ago, eastern ridge", "High"],
+              ["Light armour (1 vehicle)", "36 hours ago, valley floor", "Medium"],
+              ["Unknown signals source", "Active, bearing 270°", "Unknown"]
+            ]
+          }
+        }
+      ],
+      "moments": [
+        {
+          "kurzel": "RECON",
+          "triggerText": "Run a reconnaissance of the secondary tunnel.",
+          "startsVisible": true,
+          "unlockedKurzels": [],
+          "styleClass": "standard",
+          "node": {
+            "type": "story",
+            "text": "The tunnel is dark and smells of old clay and something chemical you don't recognise. Your squad clears it in sections.\n\nAt the far end you find evidence of recent use. Boot prints, a cracked glow-stick, and a cache of equipment that doesn't match your inventory — or the enemy's known kit.",
+            "choices": [
+              {
+                "choiceText": "Seal the tunnel and report the anomaly.",
+                "outcomeText": "You seal the access point and log the find. Whatever came through here, it didn't want to be tracked.",
+                "tags": ["tunnel-secured"]
+              },
+              {
+                "choiceText": "Leave it open — you may need it for extraction.",
+                "outcomeText": "You withdraw without sealing it. The tunnel stays as a potential exit — or entry point.",
+                "tags": ["tunnel-open"]
+              }
+            ]
+          }
+        },
+        {
+          "kurzel": "SITREP",
+          "triggerText": "Send a situation report to Command and await updated orders.",
+          "startsVisible": true,
+          "unlockedKurzels": [],
+          "styleClass": "standard",
+          "node": {
+            "type": "story",
+            "text": "You push the SITREP up the chain. The response takes longer than it should. When it comes back, it's three words:\n\n**HOLD. CONFIRM. WAIT.**\n\nNot reassuring. But it's something.",
+            "choices": [
+              {
+                "choiceText": "Acknowledge the order and dig in.",
+                "outcomeText": "You pass word to the squad. They've heard worse. Mostly.",
+                "tags": [],
+                "continueAfter": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "text": "With the tunnel sealed, whatever is moving through the Ashfields has to come at you from the front. Your squad repositions to cover the choke points. A small advantage — but in this war, small advantages are the only kind available.",
+      "choices": [],
+      "onlyForTag": "tunnel-secured"
+    },
+    {
+      "type": "story",
+      "text": "You leave the tunnel accessible. An hour later, {{firstName}} notices the glow-stick has been moved. Someone came back through — and left again. You don't know if that's a problem yet.",
+      "choices": [],
+      "onlyForTag": "tunnel-open"
+    },
+    {
+      "type": "story",
+      "text": "The patrol window closes. The Ashfields go quiet in the way that means something is about to happen.\n\nThen the signals source on bearing 270° goes active — and it's broadcasting your extraction codes.",
+      "choices": [
+        {
+          "choiceText": "Hold position and await confirmation.",
+          "outcomeText": "You order the squad to stay put. If those codes are real, Command will confirm. If they're not, someone wants you moving into the open.",
+          "tags": [],
+          "continueAfter": true
+        }
+      ]
+    },
+    {
+      "type": "briefing",
+      "name": "Operation Iron Vigil — Assault Phase",
+      "styleClass": "critical",
+      "sections": [
+        {
+          "title": "Updated Situation",
+          "type": "text",
+          "content": "The enemy is moving. Three separate approach vectors have been confirmed. The fake extraction signal was a probe — they wanted to know if you'd break cover.\n\nYou didn't. They know you're disciplined. That makes them more cautious — and more dangerous."
+        },
+        {
+          "title": "Gate Status",
+          "type": "text",
+          "content": "The main gate is the primary defensive asset. It **must not fall** while your people are inside."
+        },
+        {
+          "title": "Mortar Firing Solutions",
+          "type": "table",
+          "content": {
+            "headers": ["Target Zone", "Range", "Rounds Required"],
+            "rows": [
+              ["Eastern approach", "340m", "4"],
+              ["Valley floor", "510m", "6"],
+              ["Northern ridgeline", "280m", "3"]
+            ]
+          }
+        },
+        {
+          "title": "Tunnel Assessment",
+          "type": "text",
+          "tagRequired": "tunnel-secured",
+          "content": "The secondary tunnel is sealed. The enemy has one fewer approach. Your defensive perimeter is stronger for it."
+        },
+        {
+          "title": "Tunnel Warning",
+          "type": "text",
+          "tagRequired": "tunnel-open",
+          "content": "**WARNING:** The secondary tunnel access remains unsecured. Expect infiltration attempts. Assign rear security or consider using it as a withdrawal route."
+        }
+      ],
+      "moments": [
+        {
+          "kurzel": "GATE",
+          "triggerText": "Reinforce the main gate before the assault breaks.",
+          "startsVisible": true,
+          "unlockedKurzels": ["FINAL"],
+          "styleClass": "standard",
+          "node": {
+            "type": "story",
+            "text": "You pull every piece of debris and broken equipment you can find and shore up the gate bracing. It takes an hour and leaves everyone exhausted.\n\nWhen the first wave hits, the gate holds.",
+            "choices": [
+              {
+                "choiceText": "Hold the gate with Iron Bulwark discipline.",
+                "outcomeText": "Sergeant's orders don't leave room for doubt. The squad plants its feet.",
+                "tags": ["gate-reinforced"],
+                "teamRequired": "iron-bulwark"
+              }
+            ]
+          }
+        },
+        {
+          "kurzel": "FLANK",
+          "triggerText": "Scout the enemy's flanking route and set an ambush.",
+          "startsVisible": true,
+          "unlockedKurzels": ["FINAL"],
+          "styleClass": "standard",
+          "node": {
+            "type": "story",
+            "text": "Using the sealed tunnel access as your benchmark, you map the likely flanking approaches. Your squad moves into position before first light.\n\nThe column arrives exactly where you expected it.",
+            "choices": [
+              {
+                "choiceText": "Trigger the ambush.",
+                "outcomeText": "The ambush goes off cleanly. The flanking column is broken before it can coordinate with the main assault.",
+                "tags": ["flank-covered"],
+                "tagRequired": "tunnel-secured"
+              }
+            ]
+          }
+        },
+        {
+          "kurzel": "EXFIL",
+          "triggerText": "Prepare a withdrawal route through the tunnel.",
+          "startsVisible": true,
+          "unlockedKurzels": ["FINAL"],
+          "styleClass": "standard",
+          "node": {
+            "type": "story",
+            "text": "You prep the tunnel as a fallback extraction route. The squad doesn't love the idea of retreating underground, but they love getting surrounded even less.\n\nThe route is staged and ready.",
+            "choices": [
+              {
+                "choiceText": "Commit to the withdrawal plan.",
+                "outcomeText": "If the gate falls, you have a way out. It's not a surrender — it's a tactic.",
+                "tags": ["withdrawal-ready"],
+                "tagRequired": "tunnel-open"
+              }
+            ]
+          }
+        },
+        {
+          "kurzel": "FINAL",
+          "triggerText": "Make your final call before the assault breaks.",
+          "startsVisible": false,
+          "unlockedKurzels": [],
+          "styleClass": "critical",
+          "node": {
+            "type": "story",
+            "text": "Everything comes down to this. The assault is thirty seconds out. The squad looks to {{firstName}} {{lastName}}.\n\nOne order. One chance.",
+            "choices": [
+              {
+                "choiceText": "Hold the gate. Let them break on us.",
+                "outcomeText": "You plant your feet. The squad follows. The gate holds — and so do you.",
+                "tags": [],
+                "tagRequired": "gate-reinforced",
+                "continueAfter": true
+              },
+              {
+                "choiceText": "Execute the ambush. Take the fight to them.",
+                "outcomeText": "You move. The squad moves. The flank collapses. The assault loses its shape and dies in the Ashfields.",
+                "tags": [],
+                "tagRequired": "flank-covered",
+                "continueAfter": true
+              },
+              {
+                "choiceText": "Execute the withdrawal. Deny them the outpost.",
+                "outcomeText": "The order is given. The squad falls back through the tunnel. Behind you, the mortar fires its last rounds into Iron Vigil's ammunition store.",
+                "tags": [],
+                "tagRequired": "withdrawal-ready",
+                "continueAfter": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "text": "When the dust settles, the assault is done. Broken, routed, or denied its prize — it doesn't matter which. The outcome is the same: the Ashfields are quiet again, and {{firstName}} {{lastName}} is still alive to hear it.\n\nThat's not nothing. In this war, that's almost everything.",
+      "choices": [],
+      "styleClass": "closing"
+    },
+    {
+      "type": "story",
+      "text": "The extraction code comes through two hours later. Verified, this time. Whatever is moving in the Ashfields has pulled back.\n\n{{firstName}} looks once at what remains — of the outpost, of the squad, of the mission — then turns away. There's another briefing waiting somewhere. There always is.",
+      "choices": [],
+      "styleClass": "closing epilogue"
+    }
+  ]
+}

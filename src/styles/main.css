@@ -1,0 +1,158 @@
+/* ─── Reset ─────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-ui);
+  color: var(--color-heading);
+  line-height: 1.25;
+}
+
+/* ─── App root ────────────────────────────────────────────────────────────────
+   #app is where all screens render.
+   Mobile: single scroll column.
+   Desktop landscape: layout managed per-screen via .game-layout.              */
+
+#app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Game layout (desktop landscape) ───────────────────────────────────────── */
+
+.game-layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (orientation: landscape) and (min-width: 768px) {
+  .game-layout {
+    flex-direction: row;
+  }
+
+  .game-layout__sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .game-layout__content {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+  }
+}
+
+/* ─── Screens ─────────────────────────────────────────────────────────────────
+   Each screen fills the full viewport and scrolls internally.                  */
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--gap);
+  gap: var(--gap);
+  overflow-y: auto;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.screen--full {
+  max-width: none;
+}
+
+/* ─── Briefing two-column grid (desktop landscape) ───────────────────────────── */
+
+.briefing-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+@media (orientation: landscape) and (min-width: 768px) {
+  .briefing-sections {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .briefing-sections__wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ─── Carousel (story select) ─────────────────────────────────────────────────── */
+
+.carousel {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  padding-bottom: var(--gap-sm);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* ─── Tag row (narrative tab) ─────────────────────────────────────────────────── */
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) 0;
+}
+
+/* ─── Utility ─────────────────────────────────────────────────────────────────── */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-dim   { color: var(--color-text-dim); }
+.text-muted { color: var(--color-text-muted); }
+.text-accent { color: var(--color-accent); }
+.text-sm    { font-size: var(--text-sm); }
+.text-lg    { font-size: var(--text-lg); }

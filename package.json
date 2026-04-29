@@ -1,0 +1,19 @@
+{
+  "name": "grim-squad-story",
+  "version": "1.0.0",
+  "description": "Grimdark narrative dashboard PWA",
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs --watch",
+    "build": "tsc --noEmit && node build.mjs --minify",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "marked": "^12.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "typescript": "^5.5.3"
+  },
+  "private": true
+}

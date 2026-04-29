@@ -1,0 +1,83 @@
+/* ─── Grimdark base theme ───────────────────────────────────────────────────── */
+
+:root {
+  /* Core palette */
+  --color-bg:          #111111;
+  --color-surface:     #1c1c1c;
+  --color-surface-2:   #252525;
+  --color-surface-3:   #2e2e2e;
+  --color-border:      #3a3a3a;
+  --color-border-dim:  #282828;
+
+  /* Text */
+  --color-text:        #c8c0b0;
+  --color-text-dim:    #7a7268;
+  --color-text-muted:  #4e4840;
+  --color-heading:     #d8cebc;
+
+  /* Accent — worn gold */
+  --color-accent:      #8a7a5c;
+  --color-accent-dim:  #5a4e3a;
+  --color-accent-glow: rgba(138, 122, 92, 0.25);
+
+  /* Severity colours */
+  --color-critical:    #8a2020;
+  --color-critical-bg: #1e0808;
+  --color-warn:        #7a5820;
+  --color-warn-bg:     #1e1408;
+  --color-success:     #2a5a2a;
+  --color-success-bg:  #081408;
+
+  /* Team accent slots (overridden per team) */
+  --color-team:        var(--color-accent);
+  --color-team-dim:    var(--color-accent-dim);
+  --color-team-bg:     rgba(138, 122, 92, 0.08);
+
+  /* Layout */
+  --radius:            6px;
+  --radius-lg:         10px;
+  --gap:               16px;
+  --gap-sm:            8px;
+  --gap-lg:            24px;
+  --touch-min:         64px;
+
+  /* Typography */
+  --font-body:    'Georgia', 'Times New Roman', serif;
+  --font-ui:      system-ui, sans-serif;
+  --font-mono:    'Courier New', monospace;
+  --text-base:    1rem;
+  --text-sm:      0.875rem;
+  --text-lg:      1.125rem;
+  --text-xl:      1.375rem;
+  --text-2xl:     1.75rem;
+  --line-height:  1.65;
+}
+
+/* ─── Team themes ─────────────────────────────────────────────────────────────
+   Applied as .team-{id} on the #app root                                       */
+
+.team-iron-bulwark {
+  --color-team:     #8a7060;
+  --color-team-dim: #5a4a40;
+  --color-team-bg:  rgba(138, 112, 96, 0.08);
+}
+
+.team-ashfield-rangers {
+  --color-team:     #6a8a60;
+  --color-team-dim: #3a5a30;
+  --color-team-bg:  rgba(106, 138, 96, 0.08);
+}
+
+/* ─── Situation / style class overrides ──────────────────────────────────────
+   Applied as .style-{class} on briefing/node wrappers                         */
+
+.style-critical {
+  --color-surface:   var(--color-critical-bg);
+  --color-border:    var(--color-critical);
+  --color-accent:    #b03030;
+  --color-accent-dim: #7a1a1a;
+}
+
+.style-intro { --color-text: #a89880; }
+.style-closing { --color-text: #9890a0; }
+.style-discovery { --color-accent: #7a8a5c; }
