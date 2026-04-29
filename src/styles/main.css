@@ -128,6 +128,45 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
+/* ─── Team select screen ──────────────────────────────────────────────────────── */
+
+.screen--squad {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.squad-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.squad-track {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: stretch;
+  height: var(--squad-card-h);
+  width: 100%;
+  overflow: hidden;
+}
+
+.squad-subtitle {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.team-screen-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  padding: var(--gap);
+  flex-shrink: 0;
+  border-top: 1px solid var(--color-border-dim);
+}
+
 /* ─── Tag row (narrative tab) ─────────────────────────────────────────────────── */
 
 .tag-row {

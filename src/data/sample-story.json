@@ -46,6 +46,72 @@
       "team": "ashfield-rangers",
       "imageLink": "",
       "sidekickOnly": true
+    },
+    {
+      "id": "dren-ashway",
+      "firstName": "Dren",
+      "lastName": "Ashway",
+      "name": "Dren Ashway",
+      "role": "Scout, Iron Bulwark",
+      "shortRole": "Scout",
+      "team": "iron-bulwark",
+      "imageLink": "",
+      "sidekickOnly": false
+    },
+    {
+      "id": "yara-moss",
+      "firstName": "Yara",
+      "lastName": "Moss",
+      "name": "Yara Moss",
+      "role": "Combat Medic, Ashfield Rangers",
+      "shortRole": "Combat Medic",
+      "team": "ashfield-rangers",
+      "imageLink": "",
+      "sidekickOnly": false
+    },
+    {
+      "id": "brock-vael",
+      "firstName": "Brock",
+      "lastName": "Vael",
+      "name": "Brock Vael",
+      "role": "Bombardier, Iron Bulwark",
+      "shortRole": "Bombardier",
+      "team": "iron-bulwark",
+      "imageLink": "",
+      "sidekickOnly": false
+    },
+    {
+      "id": "nara-crest",
+      "firstName": "Nara",
+      "lastName": "Crest",
+      "name": "Nara Crest",
+      "role": "Sharpshooter, Ashfield Rangers",
+      "shortRole": "Sharpshooter",
+      "team": "ashfield-rangers",
+      "imageLink": "",
+      "sidekickOnly": false
+    },
+    {
+      "id": "edric-thorn",
+      "firstName": "Edric",
+      "lastName": "Thorn",
+      "name": "Edric Thorn",
+      "role": "Engineer, Iron Bulwark",
+      "shortRole": "Engineer",
+      "team": "iron-bulwark",
+      "imageLink": "",
+      "sidekickOnly": true
+    },
+    {
+      "id": "lune-ashford",
+      "firstName": "Lune",
+      "lastName": "Ashford",
+      "name": "Lune Ashford",
+      "role": "Infiltrator, Ashfield Rangers",
+      "shortRole": "Infiltrator",
+      "team": "ashfield-rangers",
+      "imageLink": "",
+      "sidekickOnly": true
     }
   ],
   "nodes": [

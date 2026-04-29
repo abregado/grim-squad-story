@@ -40,6 +40,7 @@
   --gap-sm:            8px;
   --gap-lg:            24px;
   --touch-min:         64px;
+  --squad-card-h:      clamp(200px, 48vh, 300px);
 
   /* Typography */
   --font-body:    'Georgia', 'Times New Roman', serif;
